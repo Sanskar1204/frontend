@@ -28,7 +28,7 @@ faqItems.forEach((item) => {
 // 2. Testimonial Carousel
 const testimonialSlides = [
   {
-    src: "assets/testimonial-card.png",
+    src: "testimonial-card.png",
     alt: "Video testimonial from Tabish Khan praising Osumare's pharma marketing expertise",
   },
 ];
