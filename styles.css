@@ -87,7 +87,6 @@ h1, h2, h3, h4 {
 
 .mt-24 { margin-top: 24px; }
 .mt-40 { margin-top: 40px; }
-.mb-48 { margin-bottom: 48px; }
 
 .section-header {
   margin-bottom: 48px;
@@ -167,6 +166,19 @@ h1, h2, h3, h4 {
   min-height: 88px;
 }
 
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  height: 64px;
+}
+
+.brand-logo-img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+}
+
 /* Hero */
 .hero-section {
   padding: 72px 0 40px;
@@ -191,9 +203,17 @@ h1, h2, h3, h4 {
 }
 
 .hero-media {
-  margin-top: 48px;
+  margin: 48px auto 0;
+  max-width: 796px;
   display: flex;
   justify-content: center;
+}
+
+.hero-media img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 /* Split Layouts */
@@ -203,6 +223,12 @@ h1, h2, h3, h4 {
   gap: 48px;
   align-items: center;
   margin-top: 40px;
+}
+
+.split-media img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .split-body h3 {
@@ -253,78 +279,22 @@ h1, h2, h3, h4 {
   flex-shrink: 0;
 }
 
-.icon-circle.lg {
-  width: 112px;
-  height: 112px;
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-}
-
-/* Landscape Section */
-.landscape-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 32px;
-  align-items: center;
-}
-
-.landscape-cards {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.feature-row-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background: var(--bg-white);
-  padding: 22px 24px;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  border: 1px solid #f0f0f0;
-}
-
-.feature-row-card h3 {
-  font-size: 1.05rem;
-  margin-bottom: 4px;
-}
-
-.feature-row-card p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.landscape-illustration {
-  background: #f9f9f9;
-  border-radius: var(--radius-lg);
-  padding: 32px;
+/* Full-Section Visuals */
+.section-visual {
+  max-width: 1120px;
+  margin-inline: auto;
   display: flex;
   justify-content: center;
 }
 
-/* 2x2 Grids */
-.two-col-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 48px 64px;
+.section-visual img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
-.highlight-item {
-  text-align: center;
-  max-width: 460px;
-  margin-inline: auto;
-}
-
-.highlight-item h3 {
-  font-size: 1.2rem;
-  margin-bottom: 12px;
-}
-
-.highlight-item p {
-  color: var(--text-muted);
-  margin: 0;
+.testimonial-visual {
+  max-width: 960px;
 }
 
 /* Gradient Band */
@@ -332,74 +302,7 @@ h1, h2, h3, h4 {
   background: linear-gradient(90deg, #e5f1ff 0%, #ffffff 50%, #ffebe5 100%);
 }
 
-/* Testimonials */
-.testimonial-card {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 36px;
-  align-items: center;
-  background: var(--bg-white);
-  padding: 36px;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  max-width: 960px;
-  margin-inline: auto;
-}
-
-.testimonial-video {
-  position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.play-btn {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  border: none;
-  background: #fff;
-  color: var(--text-dark);
-  font-size: 1.2rem;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-}
-
-.testimonial-author-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.author-info {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.quote-mark {
-  font-size: 3.5rem;
-  line-height: 1;
-  color: var(--primary);
-  font-family: Georgia, serif;
-}
-
-.testimonial-body blockquote {
-  margin: 0;
-  font-size: 1.1rem;
-  color: var(--text-dark);
-}
-
+/* Carousel Controls */
 .carousel-controls {
   display: flex;
   justify-content: center;
@@ -536,6 +439,14 @@ h1, h2, h3, h4 {
   gap: 40px;
 }
 
+.footer-logo-img {
+  width: 132px;
+  height: 76px;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: multiply;
+}
+
 .footer-desc {
   margin: 16px 0 28px;
   color: var(--text-muted);
@@ -608,10 +519,6 @@ h1, h2, h3, h4 {
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .landscape-layout,
-  .testimonial-card {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 768px) {
@@ -619,7 +526,6 @@ h1, h2, h3, h4 {
     padding: 56px 0;
   }
   .split-layout,
-  .two-col-grid,
   .form-grid,
   .footer-card {
     grid-template-columns: 1fr;
