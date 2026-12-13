@@ -9,7 +9,6 @@ faqItems.forEach((item) => {
   trigger.addEventListener("click", () => {
     const isOpen = item.classList.contains("active");
 
-    // Collapse all items
     faqItems.forEach((other) => {
       other.classList.remove("active");
       other.querySelector(".faq-trigger").setAttribute("aria-expanded", "false");
@@ -17,7 +16,6 @@ faqItems.forEach((item) => {
       other.querySelector(".chevron").textContent = "⌄";
     });
 
-    // Expand clicked item if it was closed
     if (!isOpen) {
       item.classList.add("active");
       trigger.setAttribute("aria-expanded", "true");
@@ -28,43 +26,29 @@ faqItems.forEach((item) => {
 });
 
 // 2. Testimonial Carousel
-const testimonials = [
+const testimonialSlides = [
   {
-    name: "Tabish khan",
-    quote:
-      "Osumare's expertise in pharma marketing is unparalleled. Their strategies helped us navigate complex regulations while driving remarkable growth.",
-    img: "assets/testimonial-tabish.jpg",
-  },
-  {
-    name: "Ananya Deshmukh",
-    quote:
-      "Our qualified property inquiries jumped by over 40% within the first quarter. Their landing page optimization and targeted ad funnels delivered clear ROI.",
-    img: "assets/testimonial-tabish.jpg",
+    src: "assets/testimonial-card.png",
+    alt: "Video testimonial from Tabish Khan praising Osumare's pharma marketing expertise",
   },
 ];
 
 let currentTestimonial = 0;
-const nameEl = document.getElementById("testimonial-name");
-const quoteEl = document.getElementById("testimonial-quote");
-const imgEl = document.getElementById("testimonial-img");
-const avatarEl = document.getElementById("testimonial-avatar");
+const testimonialCardImg = document.getElementById("testimonial-card-img");
 
 function renderTestimonial(index) {
-  const item = testimonials[index];
-  nameEl.textContent = item.name;
-  quoteEl.textContent = item.quote;
-  imgEl.src = item.img;
-  imgEl.alt = `Portrait of ${item.name}`;
-  avatarEl.src = item.img;
+  if (!testimonialCardImg) return;
+  testimonialCardImg.src = testimonialSlides[index].src;
+  testimonialCardImg.alt = testimonialSlides[index].alt;
 }
 
-document.getElementById("prev-testimonial").addEventListener("click", () => {
-  currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+document.getElementById("prev-testimonial")?.addEventListener("click", () => {
+  currentTestimonial = (currentTestimonial - 1 + testimonialSlides.length) % testimonialSlides.length;
   renderTestimonial(currentTestimonial);
 });
 
-document.getElementById("next-testimonial").addEventListener("click", () => {
-  currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+document.getElementById("next-testimonial")?.addEventListener("click", () => {
+  currentTestimonial = (currentTestimonial + 1) % testimonialSlides.length;
   renderTestimonial(currentTestimonial);
 });
 
@@ -72,7 +56,7 @@ document.getElementById("next-testimonial").addEventListener("click", () => {
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
-contactForm.addEventListener("submit", (e) => {
+contactForm?.addEventListener("submit", (e) => {
   e.preventDefault();
   if (!contactForm.checkValidity()) {
     formStatus.style.color = "#c62828";
